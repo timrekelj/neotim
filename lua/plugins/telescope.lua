@@ -7,7 +7,22 @@ return {
       {
         "<leader>f",
         function()
-          require("telescope.builtin").find_files()
+          require("telescope.builtin").find_files({
+            find_command = {
+              "rg",
+              "--files",
+              "--hidden",
+              "--no-ignore",
+              "--glob", "!**/.git/*",
+              "--glob", "!**/node_modules/*",
+              "--glob", "!**/.venv/*",
+              "--glob", "!**/dist/*",
+              "--glob", "!**/build/*",
+              "--glob", "!**/target/*",
+              "--glob", "!**/.next/*",
+              "--glob", "!**/.DS_Store",
+            },
+          })
         end,
       },
       {

@@ -1,8 +1,9 @@
 return {
-  "Mofiqul/dracula.nvim",
+  "duarteocarmo/cursor-themes",
   lazy = false,
   priority = 1000,
   config = function()
-    vim.cmd("colorscheme dracula")
+    vim.o.background = "dark"
+    vim.cmd.colorscheme("cursor-dark")
   end,
 }

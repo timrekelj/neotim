@@ -25,6 +25,17 @@ vim.cmd([[autocmd FileType * set formatoptions-=ro]])
 vim.o.showtabline = 2
 vim.o.updatetime = 250
 
+-- Reload unmodified buffers when other processes change their files.
+vim.o.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+  desc = "Check for external file changes",
+  callback = function()
+    if vim.fn.mode() ~= "c" then
+      vim.cmd("checktime")
+    end
+  end,
+})
+
 vim.diagnostic.config({
   signs = false,
   virtual_text = false,
